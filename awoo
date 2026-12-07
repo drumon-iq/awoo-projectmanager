@@ -4,9 +4,9 @@
 (defvar *editor* "st -e nvim")
 (defvar *projdir* (concatenate 'string (uiop:getenv "HOME") "/Projects"))
 (defvar *projdatadir* (concatenate 'string *projdir* "/.projdata/"))
-(defvar *notedir* (concatenate 'string *projdatadir* "notes/"))
+(defvar *notedir* (concatenate 'string *projdatadir* "note/"))
 (defvar *tododir* (concatenate 'string *projdatadir* "todo/"))
-(defvar *researchdir* (concatenate 'string *projdatadir* "research/"))
+(defvar *resourcedir* (concatenate 'string *projdatadir* "resource/"))
 (defvar *command* (nth 0 (uiop:command-line-arguments)))
 
 (defun list-projs ()
@@ -19,7 +19,7 @@
 
 (defun ensure-exists-projdata ()
   (mapcar (lambda (dir) (ensure-directories-exist dir))
-	  (list *notedir* *tododir* *researchdir*)))
+	  (list *notedir* *tododir* *resourcedir*)))
 
 (defun interactive-select-project ()
   (uiop:run-program (list "dmenu" "-p" "Selecione o Projeto:")
@@ -36,15 +36,15 @@
   (uiop:run-program (concatenate 'string *editor* " " file)))
 
 (defun interactive-open-note () (open-editor-on (get-project-file *notedir*)))
-(defun interactive-open-research () (open-editor-on (get-project-file *researchdir*)))
+(defun interactive-open-resource () (open-editor-on (get-project-file *resourcedir*)))
 (defun interactive-open-todo () (open-editor-on (get-project-file *tododir*)))
 (defun interactive-open-planner () (open-editor-on (get-planner)))
 
 (when (equal *command* "note")
     (interactive-open-note))
 
-(when (equal *command* "research")
-    (interactive-open-research))
+(when (equal *command* "resource")
+    (interactive-open-resource))
 
 (when (equal *command* "todo")
     (interactive-open-todo))
