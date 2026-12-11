@@ -10,8 +10,12 @@
 (defvar *command* (nth 0 (uiop:command-line-arguments)))
 
 (defun list-projs ()
-  (mapcar (lambda (dir) (car (last (pathname-directory dir))))
-	  (uiop:subdirectories *projdir*)))
+  (remove nil (mapcar (lambda (dir)
+  	  (let ((*proj* (car (last (pathname-directory dir)))))
+  	  (when (not
+  	  	(equal "." (subseq *proj* 0 1)))
+	  	*proj*)))
+	  (uiop:subdirectories *projdir*))))
 
 (defun print-projs ()
   (dolist (dir (list-projs))
@@ -21,13 +25,15 @@
   (mapcar (lambda (dir) (ensure-directories-exist dir))
 	  (list *notedir* *tododir* *resourcedir*)))
 
-(defun interactive-select-project ()
-  (uiop:run-program (list "dmenu" "-p" "Selecione o Projeto:")
+(defun get-project ()
+  (if (not (nth 1 (uiop:command-line-arguments)))
+  	(uiop:run-program (list "dmenu" "-p" "Selecione o Projeto:")
 		     :output '(:string :stripped t)
-		     :input (make-string-input-stream (format nil "~{~A~%~}" (list-projs)))))
+		     :input (make-string-input-stream (format nil "~{~A~%~}" (list-projs))))
+	(nth 1 (uiop:command-line-arguments))))
 
 (defun get-project-file (dir)
-  (concatenate 'string dir (interactive-select-project) ".md"))
+  (concatenate 'string dir (get-project) ".md"))
 
 (defun get-planner ()
   (concatenate 'string *projdatadir* "planner.md"))
