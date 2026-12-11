@@ -3,7 +3,7 @@
 
 (defvar *editor* "st -e nvim")
 (defvar *projdir* (concatenate 'string (uiop:getenv "HOME") "/Projects"))
-(defvar *projdatadir* (concatenate 'string *projdir* "/.projdata/"))
+(defvar *projdatadir* (concatenate 'string *projdir* "/.awoo/"))
 (defvar *notedir* (concatenate 'string *projdatadir* "note/"))
 (defvar *tododir* (concatenate 'string *projdatadir* "todo/"))
 (defvar *resourcedir* (concatenate 'string *projdatadir* "resource/"))
