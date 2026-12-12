@@ -1,0 +1,3 @@
+#!/usr/bin/env -S sbcl --script
+(require :uiop)
+(uiop:run-program "fzf" :output t :input :interactive)

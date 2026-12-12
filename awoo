@@ -9,13 +9,7 @@
 (defvar *resourcedir* (concatenate 'string *projdatadir* "resource/"))
 (defvar *command* (nth 0 (uiop:command-line-arguments)))
 
-(defun list-projs ()
-  (remove nil (mapcar (lambda (dir)
-  	  (let ((*proj* (car (last (pathname-directory dir)))))
-  	  (when (not
-  	  	(equal "." (subseq *proj* 0 1)))
-	  	*proj*)))
-	  (uiop:subdirectories *projdir*))))
+(uiop:chdir *projdir*)
 
 (defun print-projs ()
   (dolist (dir (list-projs))
@@ -27,9 +21,9 @@
 
 (defun get-project ()
   (if (not (nth 1 (uiop:command-line-arguments)))
-  	(uiop:run-program (list "dmenu" "-p" "Selecione o Projeto:")
+  	(uiop:run-program "ls | fzf"
 		     :output '(:string :stripped t)
-		     :input (make-string-input-stream (format nil "~{~A~%~}" (list-projs))))
+		     :input :interactive)
 	(nth 1 (uiop:command-line-arguments))))
 
 (defun get-project-file (dir)
