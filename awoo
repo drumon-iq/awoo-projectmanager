@@ -39,7 +39,7 @@
   (concatenate 'string *projdatadir* "planner.md"))
 
 (defun open-editor-on (file)
-  (uiop:run-program (concatenate 'string *editor* " " file)))
+  (uiop:launch-program (concatenate 'string *editor* " " file)))
 
 (defun interactive-open-note () (open-editor-on (get-project-file *notedir*)))
 (defun interactive-open-resource () (open-editor-on (get-project-file *resourcedir*)))
